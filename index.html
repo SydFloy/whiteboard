@@ -8,10 +8,11 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef0f3;color:#1c1f24;overscroll-behavior:none}
 body{display:flex;flex-direction:column}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;background:#fff;border-bottom:1px solid #d9dde3}
+body.compact #bar1,body.compact #bar2{display:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:3px 6px;background:#fff;border-bottom:1px solid #d9dde3}
 .bar .sp{flex:1}
 .bar .sep{width:1px;height:24px;background:#d9dde3;margin:0 2px}
-button{font:inherit;font-size:14px;border:1px solid #cfd4db;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+button{font:inherit;font-size:15px;border:1px solid #cfd4db;background:#fff;border-radius:8px;padding:3px 8px;cursor:pointer;white-space:nowrap}
 button:hover{background:#f3f5f8}
 button.on{background:#1c1f24;color:#fff;border-color:#1c1f24}
 .sw{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #cfd4db;flex-shrink:0}
@@ -21,7 +22,7 @@ input[type=range]{width:80px}
 #status{font-size:12px;color:#5a6270}
 #people{display:flex;gap:4px;flex-wrap:wrap}
 .chip{color:#fff;font-size:12px;padding:2px 8px;border-radius:10px;white-space:nowrap}
-#stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px}
+#stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:2px}
 #board{position:relative;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15);border-radius:6px;overflow:hidden;--s:1}
 #bg,#cv,#fx{position:absolute;inset:0;width:100%;height:100%}
 #cv{touch-action:none;cursor:crosshair}
@@ -69,7 +70,7 @@ input[type=range]{width:80px}
 .card h3{margin:0 0 4px}
 .card input{font:inherit;padding:8px 10px;border:1px solid #cfd4db;border-radius:8px}
 .card .row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-#pagebar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;border-top:1px solid #d9dde3;overflow-x:auto}
+#pagebar{display:flex;align-items:center;gap:4px;padding:3px 6px;background:#fff;border-top:1px solid #d9dde3;overflow-x:auto}
 #pagebar button{flex-shrink:0}
 #pagebar .pg.on{background:#1971c2;border-color:#1971c2;color:#fff}
 #pagebar .pg .px{margin-left:8px;opacity:.7;padding:0 2px}
@@ -171,7 +172,7 @@ input[type=range]{width:80px}
   </div>
 </div>
 <div id="thumbs"></div>
-<div id="pagebar"><span id="pgtabs" style="display:flex;gap:6px"></span><button id="pgAdd" title="New page">➕</button><button id="thBtn" title="Show small previews of all pages">🗂️</button><span class="sp" style="flex:1"></span><span id="docNav" style="display:none;gap:6px;align-items:center"><button id="docPrev" title="Previous PDF page (← key)">◀</button><span id="docLbl" class="chip" style="background:#495057"></span><button id="docNext" title="Next PDF page (→ key)">▶</button></span><button id="zout" title="Zoom out">−</button><button id="zl" title="Reset zoom">100%</button><button id="zin" title="Zoom in">+</button><button id="pgShow" title="Move everyone to the page you are on">📢</button></div>
+<div id="pagebar"><span id="pgtabs" style="display:flex;gap:6px"></span><button id="pgAdd" title="New page">➕</button><button id="thBtn" title="Show small previews of all pages">🗂️</button><span class="sp" style="flex:1"></span><span id="docNav" style="display:none;gap:6px;align-items:center"><button id="docPrev" title="Previous PDF page (← key)">◀</button><span id="docLbl" class="chip" style="background:#495057"></span><button id="docNext" title="Next PDF page (→ key)">▶</button></span><button id="zout" title="Zoom out">−</button><button id="zl" title="Reset zoom">100%</button><button id="zin" title="Zoom in">+</button><button id="pgShow" title="Move everyone to the page you are on">📢</button><button id="fsBtn" title="Full screen">⛶</button><button id="barTog" title="Hide / show the toolbars (bigger board)">🔼</button></div>
 <div id="floats"></div>
 <input type="file" id="file" accept="image/*,application/pdf,.pdf" style="display:none">
 
@@ -250,7 +251,7 @@ input[type=range]{width:80px}
 
   // ---------- layout ----------
   function layout(){
-    var st=$('stage'),pw=st.clientWidth-20,ph=st.clientHeight-20,w=Math.max(100,Math.min(pw,ph*W/H));
+    var st=$('stage'),pw=st.clientWidth-4,ph=st.clientHeight-4,w=Math.max(100,Math.min(pw,ph*W/H));
     board.style.width=w+'px';board.style.height=(w*H/W)+'px';board.style.setProperty('--s',w/W);
     applyView();
   }
@@ -1095,6 +1096,11 @@ input[type=range]{width:80px}
   $('docNext').onclick=function(){docFlip(1)};
   $('zin').onclick=function(){zoomCenter(1.25)};$('zout').onclick=function(){zoomCenter(0.8)};
   $('zl').onclick=function(){view={z:1,x:0,y:0};applyView()};
+  $('barTog').onclick=function(){var c=document.body.classList.toggle('compact');this.textContent=c?'🔽':'🔼';this.title=c?'Show the toolbars':'Hide the toolbars (bigger board)';layout()};
+  $('fsBtn').onclick=function(){
+    try{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}
+    catch(e){status('Full screen is not available here');setTimeout(updCount,2500)}
+  };
   function undo(){
     for(var i=strokes.length-1;i>=0;i--){
       var s=strokes[i];
