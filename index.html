@@ -100,44 +100,44 @@ input[type=range]{width:80px}
   <button class="sw" data-c="#f08c00" style="background:#f08c00"></button>
   <input id="size" type="range" min="2" max="24" value="4" title="Pen size">
   <span class="sep"></span>
-  <button class="tool on" data-tool="pen">✏️ Pen</button>
-  <button class="tool" data-tool="line">Line</button>
-  <button class="tool" data-tool="arrow">Arrow ➜</button>
-  <button class="tool" data-tool="elbow" title="Same as Arrow with Ctrl held">Elbow ⤷</button>
-  <button class="tool" data-tool="step" title="Same as Arrow with Alt held">Step ⤳</button>
-  <button class="tool" data-tool="rect">Box</button>
-  <button class="tool" data-tool="ellipse">Circle</button>
-  <button class="tool" data-tool="diamond">Diamond</button>
-  <button class="tool" data-tool="text">Text</button>
-  <button class="tool" data-tool="eraser">Eraser</button>
+  <button class="tool on" data-tool="pen" title="Pen">✏️</button>
+  <button class="tool" data-tool="line" title="Line">📏</button>
+  <button class="tool" data-tool="arrow" title="Arrow">➜</button>
+  <button class="tool" data-tool="elbow" title="Elbow arrow (same as Arrow with Ctrl held)">⤷</button>
+  <button class="tool" data-tool="step" title="Step arrow (same as Arrow with Alt held)">⤳</button>
+  <button class="tool" data-tool="rect" title="Box">⬜</button>
+  <button class="tool" data-tool="ellipse" title="Circle">⭕</button>
+  <button class="tool" data-tool="diamond" title="Diamond">🔶</button>
+  <button class="tool" data-tool="text" title="Text">🔤</button>
+  <button class="tool" data-tool="eraser" title="Eraser (removes ink only, not pictures)">🧽</button>
   <span class="sep"></span>
-  <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
-  <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
-  <button id="clear">Clear</button>
-  <button id="save">Save PNG</button>
-  <button id="pdfBtn" title="All pages, notes and poll results in one PDF">📄 Export PDF</button>
-  <button id="taskBtn" title="Download all sticky-note tasks as a spreadsheet file">📋 Tasks file</button>
-  <button id="tplBtn" title="Start a new page from a template">🧩 Template</button>
-  <button id="fillBtn" title="Fill new boxes, circles and diamonds with colour">▨ Fill</button>
-  <label style="font-size:13px;display:flex;align-items:center;gap:4px"><input type="checkbox" id="fix" checked> Auto-fix text</label>
+  <button id="undo" title="Undo (Ctrl+Z)">↩️</button>
+  <button id="redo" title="Redo (Ctrl+Y)">↪️</button>
+  <button id="clear" title="Clear this page">🧹</button>
+  <button id="save" title="Save this page as a picture">💾</button>
+  <button id="pdfBtn" title="All pages, notes and poll results in one PDF">📄</button>
+  <button id="taskBtn" title="Download all sticky-note tasks as a spreadsheet file">📋</button>
+  <button id="tplBtn" title="Start a new page from a template">🧩</button>
+  <button id="fillBtn" title="Fill new boxes, circles and diamonds with colour">🪣</button>
+  <label style="font-size:15px;display:flex;align-items:center;gap:2px" title="Auto-fix handwriting into typed text"><input type="checkbox" id="fix" checked> ✨</label>
   <select id="lang" style="font:inherit;font-size:13px;padding:4px;border-radius:8px;border:1px solid #cfd4db">
     <option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option>
   </select>
 </div>
 <div class="bar" id="bar2">
-  <button class="tool" data-tool="note" title="Tap the board to add a sticky note">📝 Note</button>
-  <button class="tool" data-tool="move" title="Tap anything to select it. Drag to move, drag the corner square to resize. Drag empty space to pan.">✋ Select</button>
-  <button id="delSel" style="display:none" title="Delete the selected item (or press Delete)">🗑 Delete</button>
-  <button class="tool" data-tool="laser" title="Point at things — it fades away">🔴 Laser</button>
-  <button id="upBtn" title="Put an image or a PDF page on the board">🖼️ Image/PDF</button>
-  <button id="pollBtn">📊 Poll</button>
+  <button class="tool" data-tool="note" title="Tap the board to add a sticky note">📝</button>
+  <button class="tool" data-tool="move" title="Tap anything to select it. Drag to move, drag the corner square to resize. Drag empty space to pan.">✋</button>
+  <button id="delSel" style="display:none" title="Delete the selected item (or press Delete)">🗑️</button>
+  <button class="tool" data-tool="laser" title="Point at things — it fades away">🔴</button>
+  <button id="upBtn" title="Put an image or a PDF on the board">🖼️</button>
+  <button id="pollBtn" title="Start a quick poll">📊</button>
   <span class="sep"></span>
   <span id="tmr" class="chip" style="background:#495057;display:none"></span>
-  <button class="tmB" data-m="5" title="Start a 5-minute timer for everyone">⏱ 5m</button>
-  <button class="tmB" data-m="10" title="Start a 10-minute timer for everyone">10m</button>
-  <button class="tmB" data-m="15" title="Start a 15-minute timer for everyone">15m</button>
-  <button class="tmB" data-m="0" title="Stop the timer">■ Stop</button>
-  <button id="lockBtn" style="display:none" title="Stop guests from changing the board (they can still vote, react and point)">🔓 Lock board</button>
+  <button class="tmB" data-m="5" title="Start a 5-minute timer for everyone">⏱5</button>
+  <button class="tmB" data-m="10" title="Start a 10-minute timer for everyone">⏱10</button>
+  <button class="tmB" data-m="15" title="Start a 15-minute timer for everyone">⏱15</button>
+  <button class="tmB" data-m="0" title="Stop the timer">⏹️</button>
+  <button id="lockBtn" style="display:none" title="Lock / unlock the board (locked: guests can only vote, react and point)">🔓</button>
   <span class="sep"></span>
   <button class="rx" data-e="👍">👍</button><button class="rx" data-e="❤️">❤️</button><button class="rx" data-e="😂">😂</button><button class="rx" data-e="❓">❓</button><button class="rx" data-e="🎉">🎉</button><button class="rx" data-e="👏">👏</button>
   <span class="sep"></span>
@@ -171,7 +171,7 @@ input[type=range]{width:80px}
   </div>
 </div>
 <div id="thumbs"></div>
-<div id="pagebar"><span id="pgtabs" style="display:flex;gap:6px"></span><button id="pgAdd">+ New page</button><button id="thBtn" title="Show small previews of all pages">▦ Previews</button><span class="sp" style="flex:1"></span><span id="docNav" style="display:none;gap:6px;align-items:center"><button id="docPrev" title="Previous PDF page (← key)">◀</button><span id="docLbl" class="chip" style="background:#495057"></span><button id="docNext" title="Next PDF page (→ key)">▶</button></span><button id="zout" title="Zoom out">−</button><button id="zl" title="Reset zoom">100%</button><button id="zin" title="Zoom in">+</button><button id="pgShow" title="Move everyone to the page you are on">📢 Show everyone this page</button></div>
+<div id="pagebar"><span id="pgtabs" style="display:flex;gap:6px"></span><button id="pgAdd" title="New page">➕</button><button id="thBtn" title="Show small previews of all pages">🗂️</button><span class="sp" style="flex:1"></span><span id="docNav" style="display:none;gap:6px;align-items:center"><button id="docPrev" title="Previous PDF page (← key)">◀</button><span id="docLbl" class="chip" style="background:#495057"></span><button id="docNext" title="Next PDF page (→ key)">▶</button></span><button id="zout" title="Zoom out">−</button><button id="zl" title="Reset zoom">100%</button><button id="zin" title="Zoom in">+</button><button id="pgShow" title="Move everyone to the page you are on">📢</button></div>
 <div id="floats"></div>
 <input type="file" id="file" accept="image/*,application/pdf,.pdf" style="display:none">
 
@@ -1246,7 +1246,7 @@ input[type=range]{width:80px}
     trails={};renderPages();renderThumbs();
   }
   $('pgAdd').onclick=function(){var p={id:me+'-g'+(n++),name:''};act({t:'padd',page:p});gotoPage(p.id)};
-  $('pgShow').onclick=function(){send({t:'goto',pg:curPage});var b=this;b.textContent='✓ Everyone moved';setTimeout(function(){b.textContent='📢 Show everyone this page'},1500)};
+  $('pgShow').onclick=function(){send({t:'goto',pg:curPage});var b=this;b.textContent='✓';setTimeout(function(){b.textContent='📢'},1500)};
 
   // ---------- fill, templates, tasks file, timer, lock ----------
   $('fillBtn').onclick=function(){fillOn=!fillOn;this.classList.toggle('on',fillOn)};
@@ -1301,7 +1301,7 @@ input[type=range]{width:80px}
   });
   function updLock(){
     var b=$('lockBtn');
-    if(isHost){b.style.display='';b.textContent=locked?'🔒 Locked for guests':'🔓 Lock board';b.classList.toggle('on',locked)}
+    if(isHost){b.style.display='';b.textContent=locked?'🔒':'🔓';b.classList.toggle('on',locked)}
     Object.keys(notes).forEach(function(k){renderNote(notes[k])});
     updCount();
   }
